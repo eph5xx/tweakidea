@@ -318,7 +318,7 @@ function install(isGlobal) {
   console.log('');
 
   console.log(`${cyan}Get started:${reset}`);
-  console.log(`  ${bold}/tweakidea browse-hn${reset} ${dim}[topic] [today|week|month|all]${reset}`);
+  console.log(`  ${bold}/tweakidea browse-hn${reset} ${dim}<topic> [today|week|month|all]${reset}`);
   console.log(`  ${bold}/tweakidea diff${reset} ${dim}<run1> <run2> or latest${reset}`);
   console.log(`  ${bold}/tweakidea analyze-hn-post${reset} ${dim}<hn-url-or-id>${reset}`);
   console.log(`  ${bold}/tweakidea evaluate${reset} ${dim}"Your startup idea description"${reset}`);

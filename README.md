@@ -109,8 +109,8 @@ Searches Hacker News via Algolia and prints a ranked table of threads worth feed
 
 - `/tweakidea browse-hn llm agents week` — topic `llm agents`, last 7 days
 - `/tweakidea browse-hn robotics` — topic only; prompts for a time window
-- `/tweakidea browse-hn today` — window only; browses everything recent
-- `/tweakidea browse-hn` — fully interactive
+- `/tweakidea browse-hn today` — window only; prompts for a topic
+- `/tweakidea browse-hn` — fully interactive (prompts for topic and window)
 
 ### `/tweakidea analyze-hn-post`
 
