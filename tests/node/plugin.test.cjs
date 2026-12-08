@@ -34,8 +34,13 @@ for (const platform of PLATFORMS) {
     assert.equal(manifest.name, SKILL_NAME);
     assert.equal(manifest.version, pkg.version, 'plugin version must match package.json');
     assert.equal(manifest.license, pkg.license);
-    assert.ok(Array.isArray(manifest.skills) && manifest.skills.length > 0, 'skills must be a non-empty array');
-    const found = manifest.skills.flatMap(skillMdPaths);
+    if (platform === '.codex-plugin') {
+      assert.ok(typeof manifest.skills === 'string' && manifest.skills.length > 0, 'codex skills must be a non-empty string');
+    } else {
+      assert.ok(Array.isArray(manifest.skills) && manifest.skills.length > 0, 'skills must be a non-empty array');
+    }
+    const entries = typeof manifest.skills === 'string' ? [manifest.skills] : manifest.skills;
+    const found = entries.flatMap(skillMdPaths);
     assert.deepEqual(
       found.map((p) => path.relative(repoRoot, p)),
       [path.join('skills', SKILL_NAME, 'SKILL.md')],
