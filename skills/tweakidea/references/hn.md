@@ -1,7 +1,7 @@
 Contains two standalone Python scripts that talk to the free Algolia Hacker News API:
 
 - `hnparse.py` — fetch one HN post (article + full comment tree) and write structured markdown.
-- `hnsearch.py` — search/list HN posts by query and time range; emits JSON to stdout.
+- `hnsearch.py` — search HN posts by required topic query and time range; emits JSON wrapped in `<untrusted-hn-content>` markers to stdout.
 
 ## `hnparse.py` usage
 
@@ -29,8 +29,8 @@ uv run {SKILL_DIR}/scripts/hnsearch.py --query "<freeform>" --days <N> \
 
 - Single dependency: `httpx` (no Playwright / trafilatura needed)
 - Queries `https://hn.algolia.com/api/v1/search` (popularity-sorted)
-- `--query` required; `--days` required (`0` = no time filter / all-time)
+- `--query` required and must be non-empty; `--days` required (`0` = no time filter / all-time)
 - `--tags` defaults to `story` (excludes comments); allowed: `story`, `show_hn`, `ask_hn`, `front_page`, `poll`; multiple tags comma-separated
 - `--min-points` defaults to `10`; `--limit` defaults to `20` (max `50`)
-- Prints a JSON array of hits to **stdout**. Each hit has: `id`, `title`, `url`, `points`, `num_comments`, `author`, `created_at_i`, `relative_age`, `hn_url`.
+- Prints a JSON array of hits wrapped in `<untrusted-hn-content>...</untrusted-hn-content>` markers to **stdout**. Each hit has: `id`, `title`, `url`, `points`, `num_comments`, `author`, `created_at_i`, `relative_age`, `hn_url`.
 - Progress and errors go to **stderr**. Exits non-zero on HTTP failure.

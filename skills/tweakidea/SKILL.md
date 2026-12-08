@@ -36,7 +36,7 @@ Split them into **COMMAND** (the first word) and **ARGS** (everything after it).
 | `evaluate` | idea text, file path, or empty | 14 independent evaluators produce a weighted scorecard with assumption tracking and an HTML/markdown report | [references/commands/evaluate.md](references/commands/evaluate.md) |
 | `improve` | run timestamp, prefix, or `latest` | Three concrete idea tweaks (small reframe, medium reshape, big reimagine) grounded in the scoring rubrics | [references/commands/improve.md](references/commands/improve.md) |
 | `diff` | two runs (timestamps, prefixes, or `latest`) | Side-by-side comparison of two runs: score deltas, potential shifts, per-dimension movers | [references/commands/diff.md](references/commands/diff.md) |
-| `browse-hn` | `[topic] [today\|week\|month\|all]` | Search HN via Algolia and rank threads worth feeding into `analyze-hn-post` | [references/commands/browse-hn.md](references/commands/browse-hn.md) |
+| `browse-hn` | `<topic> [today\|week\|month\|all]` | Search HN via Algolia and rank threads worth feeding into `analyze-hn-post` | [references/commands/browse-hn.md](references/commands/browse-hn.md) |
 | `analyze-hn-post` | HN URL or item id | Analyze one HN discussion for technology shifts and product opportunities | [references/commands/analyze-hn-post.md](references/commands/analyze-hn-post.md) |
 | `list` | optional category, limit, or filter | List runs, HN analyses, and founder profiles under `~/.tweakidea/` | [references/commands/list.md](references/commands/list.md) |
 | `show` | timestamp, `latest`, HN id, `founder`, keyword, or query | Find and open any artifact under `~/.tweakidea/` | [references/commands/show.md](references/commands/show.md) |
